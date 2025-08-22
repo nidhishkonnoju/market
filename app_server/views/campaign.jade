@@ -1,0 +1,57 @@
+extends layout
+
+block content
+  h1 Campaigns
+  p This page will list campaigns, with buttons to view or create.
+
+  a#create-campaign-btn.btn.btn-primary(href='#') Create New Campaign
+
+  form#new-campaign-form(style='display: none;')
+    .mb-3
+      label.form-label(for='campaignName') New Campaign Name
+      input#campaignName.form-control(type='text', required=true)
+    button.btn.btn-success(type='submit') Add Campaign
+
+  hr
+
+  h3 Current Campaigns
+  ul#campaign-list.list-group
+
+// The entire script is now wrapped to wait for the page to load
+script.
+  document.addEventListener('DOMContentLoaded', function() {
+    // Find the elements on the page
+    const createBtn = document.getElementById('create-campaign-btn');
+    const campaignForm = document.getElementById('new-campaign-form');
+    const campaignList = document.getElementById('campaign-list');
+
+    // When the "Create New Campaign" button is clicked...
+    createBtn.addEventListener('click', function(event) {
+      event.preventDefault(); // Prevent the link from jumping to the top of the page
+      createBtn.style.display = 'none'; // Hide the button
+      campaignForm.style.display = 'block'; // Show the form
+    });
+
+    // When the new campaign form is submitted...
+    campaignForm.addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent the page from reloading
+
+      // Get the input field and the text inside it
+      const nameInput = document.getElementById('campaignName');
+      const campaignName = nameInput.value.trim();
+
+      // If the user entered some text...
+      if (campaignName) {
+        // Create a new list item element
+        const listItem = document.createElement('li');
+        listItem.className = 'list-group-item'; // Add Bootstrap styling
+        listItem.textContent = campaignName; // Set its text
+
+        // Add the new item to our list
+        campaignList.appendChild(listItem);
+
+        // Clear the input field for the next entry
+        nameInput.value = '';
+      }
+    });
+  });
